@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deep Cuts — The Newsletter for Real Old Timer Music Lovers</title>
+  <meta name="description" content="Twice a week we dig up the songs, stories, and secrets that never made the radio. Classic rock, yacht rock, reggae, R&B — the good stuff."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #ff6b35;
+      --orange-dim: #cc4a1a;
+      --red: #cc1111;
+      --gold: #FAC775;
+      --teal: #5DCAA5;
+      --purple: #AFA9EC;
+      --coral: #F0997B;
+      --bg: #0d0d0d;
+      --bg2: #111111;
+      --bg3: #161616;
+      --bg4: #1a1a1a;
+      --border: #222222;
+      --border2: #2a2a2a;
+      --text: #f5e6c8;
+      --text2: #aaaaaa;
+      --text3: #666666;
+      --text4: #444444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text2);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Background canvas ── */
+    .bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* animated scanlines */
+    .bg-canvas::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(255,255,255,0.012) 3px,
+        rgba(255,255,255,0.012) 4px
+      );
+      pointer-events: none;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--orange); font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text3);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 6px;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: #ff8555; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1.5px solid var(--orange);
+      border-radius: 4px;
+      padding: 5px 16px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--orange);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(64px, 10vw, 96px);
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -3px;
+      line-height: 0.95;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text3);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text2);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+      font-weight: 300;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .genres {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+
+    .genre {
+      font-size: 11px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .g1 { border: 1px solid var(--orange); color: var(--orange); }
+    .g2 { border: 1px solid var(--teal); color: var(--teal); }
+    .g3 { border: 1px solid var(--purple); color: var(--purple); }
+    .g4 { border: 1px solid var(--gold); color: var(--gold); }
+    .g5 { border: 1px solid var(--coral); color: var(--coral); }
+
+    .signup-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .signup-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .signup-row input {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border2);
+      background: var(--bg4);
+      color: var(--text);
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .signup-row input:focus { border-color: var(--orange); }
+    .signup-row input::placeholder { color: var(--text4); }
+
+    .signup-btn {
+      padding: 13px 22px;
+      border-radius: 8px;
+      background: var(--orange);
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .signup-btn:hover { background: #ff8555; }
+
+    .sub-note {
+      font-size: 12px;
+      color: var(--text4);
+      margin-top: 10px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      position: relative;
+      z-index: 2;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border2), transparent);
+      margin: 0 3rem;
+    }
+
+    /* ── Sections ── */
+    section {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .sec-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text4);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Feature cards ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .feat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feat-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px);
+    }
+
+    .feat-icon { margin-bottom: 12px; }
+
+    .feat-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #ddd;
+      margin-bottom: 6px;
+    }
+
+    .feat-desc {
+      font-size: 13px;
+      color: var(--text3);
+      line-height: 1.55;
+    }
+
+    /* ── Sample issue ── */
+    .issue-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .issue-header {
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .issue-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .issue-label { font-size: 13px; color: var(--text3); }
+    .issue-num { font-size: 12px; color: var(--text4); margin-left: auto; }
+
+    .issue-body { padding: 2rem; }
+
+    .issue-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #f0e6d0;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .issue-text {
+      font-size: 14px;
+      color: var(--text3);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .album-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .aja-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 500;
+      color: var(--red);
+      font-style: italic;
+      letter-spacing: -1px;
+      line-height: 1;
+      flex-shrink: 0;
+      text-shadow: 0 0 30px rgba(200,20,20,0.35);
+    }
+
+    .album-info { flex: 1; }
+
+    .album-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #f0e6d0;
+      margin-bottom: 3px;
+    }
+
+    .album-artist {
+      font-size: 13px;
+      color: var(--text3);
+      margin-bottom: 8px;
+    }
+
+    .album-tags { display: flex; gap: 6px; }
+
+    .atag {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .atag1 { background: #2a1500; color: var(--orange); }
+    .atag2 { background: #1e1a3a; color: var(--purple); }
+
+    .year-badge {
+      font-size: 12px;
+      color: var(--text4);
+      font-style: italic;
+      flex-shrink: 0;
+    }
+
+    /* ── Stats ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .stat-l {
+      font-size: 12px;
+      color: var(--text4);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── CTA bottom ── */
+    .cta-section {
+      position: relative;
+      z-index: 2;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      color: var(--text3);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 8px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .cta-row input {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border2);
+      background: var(--bg4);
+      color: var(--text);
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .cta-row input:focus { border-color: var(--orange); }
+    .cta-row input::placeholder { color: var(--text4); }
+
+    .cta-row button {
+      padding: 13px 20px;
+      border-radius: 8px;
+      background: var(--orange);
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .cta-row button:hover { background: #ff8555; }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .footer-logo span { color: var(--orange); font-style: italic; }
+
+    footer p {
+      font-size: 12px;
+      color: var(--text4);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 4rem 1.5rem 3rem; }
+      .signup-row { flex-direction: column; }
+      .album-row { flex-wrap: wrap; }
+      .year-badge { display: none; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+      .stats-row { grid-template-columns: 1fr; }
+      .cta-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background SVG scene -->
+<div class="bg-canvas">
+  <svg width="100%" height="100%" viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <!-- Grid lines -->
+    <line x1="0" y1="150" x2="1400" y2="130" stroke="#ff6b35" stroke-width="0.4" opacity="0.12"/>
+    <line x1="0" y1="350" x2="1400" y2="330" stroke="#ff6b35" stroke-width="0.4" opacity="0.08"/>
+    <line x1="0" y1="600" x2="1400" y2="580" stroke="#ff6b35" stroke-width="0.4" opacity="0.06"/>
+    <line x1="0" y1="800" x2="1400" y2="780" stroke="#ff6b35" stroke-width="0.3" opacity="0.05"/>
+    <line x1="200" y1="0" x2="180" y2="900" stroke="#ff6b35" stroke-width="0.3" opacity="0.05"/>
+    <line x1="700" y1="0" x2="680" y2="900" stroke="#ff6b35" stroke-width="0.3" opacity="0.05"/>
+    <line x1="1200" y1="0" x2="1180" y2="900" stroke="#ff6b35" stroke-width="0.3" opacity="0.05"/>
+
+    <!-- Left guitar (big, faded) -->
+    <g transform="translate(60, 120) rotate(-12)" opacity="0.18">
+      <!-- Body -->
+      <path d="M0,0 C-6,0 -10,5 -10,12 L-10,95 C-22,100 -30,114 -30,128 C-30,152 -14,168 0,170 C14,168 30,152 30,128 C30,114 22,100 10,95 L10,12 C10,5 6,0 0,0Z" fill="none" stroke="#ff6b35" stroke-width="1.8"/>
+      <!-- Sound hole -->
+      <circle cx="0" cy="128" r="18" fill="none" stroke="#ff6b35" stroke-width="1.2"/>
+      <circle cx="0" cy="128" r="6" fill="#ff6b35" opacity="0.3"/>
+      <!-- Strings -->
+      <line x1="-8" y1="30" x2="8" y2="30" stroke="#ff6b35" stroke-width="1" opacity="0.6"/>
+      <line x1="-8" y1="42" x2="8" y2="42" stroke="#ff6b35" stroke-width="1" opacity="0.6"/>
+      <line x1="-8" y1="54" x2="8" y2="54" stroke="#ff6b35" stroke-width="1" opacity="0.6"/>
+      <line x1="-8" y1="66" x2="8" y2="66" stroke="#ff6b35" stroke-width="1" opacity="0.6"/>
+      <line x1="-8" y1="78" x2="8" y2="78" stroke="#ff6b35" stroke-width="1" opacity="0.6"/>
+      <line x1="-8" y1="90" x2="8" y2="90" stroke="#ff6b35" stroke-width="1" opacity="0.6"/>
+      <!-- Headstock -->
+      <rect x="-14" y="-28" width="28" height="22" rx="3" fill="none" stroke="#ff6b35" stroke-width="1.4"/>
+      <circle cx="-7" cy="-17" r="3.5" fill="none" stroke="#ff6b35" stroke-width="1"/>
+      <circle cx="7" cy="-17" r="3.5" fill="none" stroke="#ff6b35" stroke-width="1"/>
+    </g>
+
+    <!-- Right guitar -->
+    <g transform="translate(1340, 200) rotate(15)" opacity="0.15">
+      <path d="M0,0 C-5,0 -8,4 -8,10 L-8,80 C-18,84 -24,96 -24,108 C-24,128 -12,140 0,142 C12,140 24,128 24,108 C24,96 18,84 8,80 L8,10 C8,4 5,0 0,0Z" fill="none" stroke="#FAC775" stroke-width="1.6"/>
+      <circle cx="0" cy="108" r="14" fill="none" stroke="#FAC775" stroke-width="1"/>
+      <circle cx="0" cy="108" r="5" fill="#FAC775" opacity="0.3"/>
+      <line x1="-6" y1="22" x2="6" y2="22" stroke="#FAC775" stroke-width="0.9" opacity="0.7"/>
+      <line x1="-6" y1="32" x2="6" y2="32" stroke="#FAC775" stroke-width="0.9" opacity="0.7"/>
+      <line x1="-6" y1="42" x2="6" y2="42" stroke="#FAC775" stroke-width="0.9" opacity="0.7"/>
+      <line x1="-6" y1="52" x2="6" y2="52" stroke="#FAC775" stroke-width="0.9" opacity="0.7"/>
+      <line x1="-6" y1="62" x2="6" y2="62" stroke="#FAC775" stroke-width="0.9" opacity="0.7"/>
+      <rect x="-11" y="-22" width="22" height="18" rx="2.5" fill="none" stroke="#FAC775" stroke-width="1.2"/>
+    </g>
+
+    <!-- Vinyl record left -->
+    <g transform="translate(120, 600) rotate(8)" opacity="0.14">
+      <circle cx="0" cy="0" r="70" fill="none" stroke="#AFA9EC" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="58" fill="none" stroke="#AFA9EC" stroke-width="0.7"/>
+      <circle cx="0" cy="0" r="46" fill="none" stroke="#AFA9EC" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="34" fill="none" stroke="#AFA9EC" stroke-width="0.5"/>
+      <circle cx="0" cy="0" r="22" fill="none" stroke="#AFA9EC" stroke-width="0.5"/>
+      <circle cx="0" cy="0" r="12" fill="#AFA9EC" opacity="0.15"/>
+      <circle cx="0" cy="0" r="5" fill="#AFA9EC" opacity="0.4"/>
+    </g>
+
+    <!-- Vinyl record right -->
+    <g transform="translate(1280, 650) rotate(-5)" opacity="0.11">
+      <circle cx="0" cy="0" r="60" fill="none" stroke="#ff6b35" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="48" fill="none" stroke="#ff6b35" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="36" fill="none" stroke="#ff6b35" stroke-width="0.5"/>
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#ff6b35" stroke-width="0.5"/>
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#ff6b35" stroke-width="0.5"/>
+      <circle cx="0" cy="0" r="4" fill="#ff6b35" opacity="0.5"/>
+    </g>
+
+    <!-- Cassette tape -->
+    <g transform="translate(1100, 100) rotate(-8)" opacity="0.13">
+      <rect x="-55" y="-32" width="110" height="64" rx="5" fill="none" stroke="#5DCAA5" stroke-width="1.4"/>
+      <rect x="-40" y="-24" width="80" height="48" rx="3" fill="none" stroke="#5DCAA5" stroke-width="0.8"/>
+      <circle cx="-20" cy="0" r="14" fill="none" stroke="#5DCAA5" stroke-width="1"/>
+      <circle cx="20" cy="0" r="14" fill="none" stroke="#5DCAA5" stroke-width="1"/>
+      <circle cx="-20" cy="0" r="5" fill="none" stroke="#5DCAA5" stroke-width="0.8"/>
+      <circle cx="20" cy="0" r="5" fill="none" stroke="#5DCAA5" stroke-width="0.8"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#5DCAA5" stroke-width="1.2"/>
+      <rect x="-10" y="-28" width="20" height="8" rx="1.5" fill="none" stroke="#5DCAA5" stroke-width="0.7"/>
+    </g>
+
+    <!-- Electric guitar body bottom left -->
+    <g transform="translate(200, 820) rotate(20)" opacity="0.1">
+      <path d="M-35,-10 C-35,-10 -40,5 -30,15 C-20,25 -5,22 0,30 C5,38 0,55 10,60 C20,65 35,55 38,40 C41,25 32,15 25,8 C18,1 20,-10 15,-18 C10,-26 -2,-28 -10,-22 C-18,-16 -35,-10 -35,-10Z" fill="none" stroke="#F0997B" stroke-width="1.3"/>
+      <circle cx="4" cy="25" r="8" fill="none" stroke="#F0997B" stroke-width="0.9"/>
+    </g>
+
+    <!-- Ambient glow circles -->
+    <circle cx="700" cy="450" r="300" fill="none" stroke="#ff6b35" stroke-width="0.5" opacity="0.04"/>
+    <circle cx="700" cy="450" r="450" fill="none" stroke="#ff6b35" stroke-width="0.3" opacity="0.03"/>
+    <circle cx="150" cy="200" r="120" fill="#ff6b35" opacity="0.02"/>
+    <circle cx="1250" cy="700" r="150" fill="#FAC775" opacity="0.015"/>
+  </svg>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Deep <span>Cuts</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#sample">Sample</a></li>
+    <li><a href="#subscribe">Subscribe</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('hero-email').focus()">Subscribe free</button>
+</nav>
+
+<!-- Hero -->
+<div class="hero" id="about">
+  <div class="hero-badge">Est. 2025 — The original deep dive</div>
+  <h1>Deep Cuts</h1>
+  <p class="hero-sub">The newsletter for real old timer music lovers</p>
+  <p class="hero-desc">Twice a week we dig up the songs, stories, and secrets that never made the radio. Classic rock, yacht rock, reggae, R&amp;B — the good stuff.</p>
+  <div class="genres">
+    <span class="genre g1">Classic Rock</span>
+    <span class="genre g2">Reggae</span>
+    <span class="genre g3">Yacht Rock</span>
+    <span class="genre g4">R&amp;B</span>
+    <span class="genre g5">70s &amp; 80s</span>
+  </div>
+  <div class="signup-wrap">
+    <div class="signup-row">
+      <input type="email" id="hero-email" placeholder="your@email.com"/>
+      <button class="signup-btn">Subscribe free</button>
+    </div>
+    <p class="sub-note">Twice a week. No spam. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- What's inside -->
+<section>
+  <p class="sec-label">What's inside every issue</p>
+  <div class="feature-grid">
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
+      </div>
+      <div class="feat-title">The deep cut</div>
+      <div class="feat-desc">One forgotten track and the wild story behind it — stuff that never got radio play but absolutely should have.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAC775" stroke-width="1.5" stroke-linecap="round"><path d="M4 19 L12 5 L20 19"/><line x1="7" y1="14" x2="17" y2="14"/></svg>
+      </div>
+      <div class="feat-title">Band lore</div>
+      <div class="feat-desc">Behind-the-scenes drama, legendary feuds, and stories so wild they can't be made up.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5DCAA5" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="9" r="4.5"/><path d="M5 21 C5 17 8 14.5 12 14.5 C16 14.5 19 17 19 21"/></svg>
+      </div>
+      <div class="feat-title">The characters</div>
+      <div class="feat-desc">Spotlight on the session players, producers, and unsung heroes that made the magic happen.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AFA9EC" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5 L8 3 L16 3 L16 5"/><line x1="7" y1="11" x2="17" y2="11"/><line x1="7" y1="15" x2="13" y2="15"/></svg>
+      </div>
+      <div class="feat-title">Did you know?</div>
+      <div class="feat-desc">Weird, wild facts that'll win you pub trivia every single time. You're welcome.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Sample issue -->
+<section id="sample">
+  <p class="sec-label">Sample issue — Tuesday edition</p>
+  <div class="issue-card">
+    <div class="issue-header">
+      <div class="issue-dot"></div>
+      <span class="issue-label">Deep Cuts</span>
+      <span class="issue-num">Issue #12 · Tuesday</span>
+    </div>
+    <div class="issue-body">
+      <div class="issue-title">The song Steely Dan recorded 11 times</div>
+      <p class="issue-text">Most bands nail a track in a couple of takes. Steely Dan spent an entire year and fired three guitarists trying to perfect "Peg." The silky smooth yacht rock anthem you know today almost never existed — here's what really happened in that studio in 1977, and why Walter Becker nearly scrapped the whole thing...</p>
+      <div class="album-row">
+        <div class="aja-text">ája</div>
+        <div class="album-info">
+          <div class="album-name">Peg</div>
+          <div class="album-artist">Steely Dan · Aja (ABC Records)</div>
+          <div class="album-tags">
+            <span class="atag atag1">Yacht Rock</span>
+            <span class="atag atag2">1977</span>
+          </div>
+        </div>
+        <div class="year-badge">Side A, Track 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Stats -->
+<section>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-n">2×</div>
+      <div class="stat-l">per week</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">5 min</div>
+      <div class="stat-l">read time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">Free</div>
+      <div class="stat-l">always</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA bottom -->
+<div class="cta-section" id="subscribe">
+  <h2>Ready to go deeper?</h2>
+  <p>Join fellow music lovers who know the B-side was always better.</p>
+  <div class="cta-row">
+    <input type="email" placeholder="your@email.com"/>
+    <button>Join free</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Deep <span>Cuts</span></div>
+  <p>© 2025 Deep Cuts Newsletter. All rights reserved.</p>
+  <p>Twice a week. No spam. Ever.</p>
+</footer>
+
+</body>
+</html>
